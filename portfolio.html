@@ -1,0 +1,486 @@
+<!DOCTYPE html> <!-- Tells browser this file is an HTML document -->
+<html lang="en"> <!-- Root element of the page, lang="en" tells screen readers this is English content -->
+<head> <!-- Contains metadata about the page - not visible to users but important for browsers and SEO -->
+    <meta charset="UTF-8"> <!-- Specifies character encoding to handle special characters properly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes the page responsive on mobile devices -->
+    <title>Vaishnav Shinil Das - Personal Portfolio</title> <!-- Text that appears in browser tab/title bar -->
+    <style>
+        * {
+            margin: 0; /* Removes default spacing around all elements */
+            padding: 0; /* Removes default inner spacing from all elements */
+            box-sizing: border-box; /* Makes padding/border included in element's total width/height */
+        }
+
+        /* Styles the main body element */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Centers content and adds max width for better readability */
+        .container {
+            max-width: 1200px; /* Content won't get wider than 1200 pixels */
+            margin: 0 auto; /* Centers the container horizontally (0 top/bottom, auto left/right) */
+            padding: 0 20px; /* Adds 20px space on left and right sides */
+        }
+
+        /* Header & Navigation */
+
+        /* Styles the header element */
+        header {
+            background: #000000; /* Background color of top most header */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Creates subtle shadow (x-offset, y-offset, blur, color with transparency) */
+            position: fixed; /* Stays in place when user scrolls */
+            width: 100%; /* Takes up entire width of the screen */
+            top: 0; /* Places header at very top of screen */
+            z-index: 1000; /* Ensures header appears above other elements (higher number = further in front) */
+        }
+
+        /* Styles the nav element inside header */
+        nav {
+            display: flex; /* Uses flexbox layout - makes child elements flexible, in this case, allowing a horizontal layout between logo and menu */
+            justify-content: space-between; /* justify-content controls horizontal positioning; space-between puts an even space between first [leftmost] and last [rightmost] item, pushing them to their respective edges */
+            align-items: center; /* align-items controls vertical positioning; center centers both items [logo & nav menu] vertically within the nav bar */
+            padding: 1rem 0; /* Adds padding top and bottom (16px top/bottom, 0px left/right) [1rem = 16px usually] */
+        }
+
+        /* Styles elements with class "logo" */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold; /* Makes text bold */
+            color: #2c3e50;
+        }
+
+         /* Styles the navigation links list */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        /* Styles anchor tags (links) inside nav-links */
+        .nav-links a {
+            text-decoration: none; /* Removes underlines from links */
+            color: #f0f0f0;
+            font-weight: 500; /* Medium font weight (between normal and bold) */
+            transition: color 0.3s;
+        }
+
+        /* Styles nav links when user hovers over them (:hover is a pseudo-class) */
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #dc143c 100%); /* Creates a gradient black-red background */
+            color: white; 
+            padding: 120px 0 80px; /* Top padding 120px, bottom 80px, sides 0 (accounts for fixed header) */
+            text-align: center; /*centers all text horizontally */
+        }
+
+        /* Styles h1 elements inside hero section */
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem; /* Adds space below the heading */
+        }
+
+        /* Styles paragraph elements inside hero section */
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Styles call-to-action button */
+        .cta-button {
+            display: inline-block; /* Allows for padding/margin on what's normally inline element */
+            background: black;
+            color: #f0f0f0;
+            padding: 12px 30px; /* 12px top/bottom, 30px left/right */
+            text-decoration: none; /* Removes link underline */
+            border-radius: 5px; /* Rounds the corners of the buttons */
+            font-weight: bold;
+            transition: transform 0.3s; /* Smooth animation for transform property */
+        }
+
+         /* Styles CTA button hover effect */
+        .cta-button:hover {
+            transform: translateY(-2px); /* Moves button up by 2 pixels when hovered (in 0.3s based of cta-button styling)*/
+        }
+
+        /* Sections */
+
+        /* Styles all section elements */
+        section {
+            padding: 80px 0; 
+        }
+
+        /* Styles section title headings */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #f0f0f0;
+        }
+
+        /* About Section */
+
+         /* Styles about section with black background */
+        .about {
+            background: #1a1a1a;
+        }
+
+        /* Styles the content container in about section */
+        .about-content {
+            display: grid; /* Uses CSS Grid layout system */
+            grid-template-columns: 1fr 1fr; /* Creates 2 equal columns (1fr = 1 fraction of available space) */
+            gap: 4rem; /* 4rem space between grid items */
+            align-items: center; /* Centers items vertically within their grid areas */
+        }
+
+        /* Styles paragraphs in about text */
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color:#f0f0f0
+        }
+
+        /* Styles the image container */
+        .about-image {
+            text-align: center;
+        }
+
+        /* Styles the profile image placeholder */
+        .profile-img {
+            width: 300px; /* Fixed width */
+            height: 300px; /* Fixed height (same as width = square) */
+            border-radius: 50%; /* Makes it circular (50% of width/height) */
+            object-fit: cover; /* If real image, crops to fit while maintaining aspect ratio */
+            background: #ddd; /* Light gray background */
+            display: flex; /* Flexbox to center placeholder text */
+            align-items: center; /* Centers content vertically */
+            justify-content: center; /* Centers content horizontally */
+            margin: 0 auto; /* Centers the entire image container */
+        }
+
+        /* Projects Section */
+
+        .projects {
+            background: radial-gradient(circle, #8b0000 0%, #000000 100%);
+        }
+
+        /* Grid container for project cards */
+        .projects-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Creates responsive columns: minimum 300px wide, grows to fill space */
+            gap: 2rem;
+            background: radial-gradient(circle, #8b0000 0%, #000000 100%);
+        }
+
+        /* Individual project card styling */
+        .project-card {
+            background: white;
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* adds slight shadow effect behind project cards*/
+            overflow: hidden; /* Hides anything that goes outside the card boundaries */
+            transition: transform 0.3s; 
+        }
+
+        /* Project card hover effect */
+        .project-card:hover {
+            transform: translateY(-5px); /* Lifts card up 5px when hovered */
+        }
+
+        /* Project image placeholder */
+        .project-img {
+            height: 200px;
+            background: #4e4e4e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        /* Content area inside project card */
+        .project-content {
+            padding: 1.5rem; /* Padding on all sides */
+        }
+
+        /* Project title styling */
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        /* Project description text */
+        .project-desc {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Container for project links */
+        .project-links {
+            display: flex; /* Horizontal layout */
+            gap: 1rem;
+        }
+
+        /* Individual project link styling */
+        .project-link {
+            color: #000000;
+            text-decoration: none; /* Removes underline */
+            font-weight: 500; 
+        }
+
+         /* Project link hover effect */
+        .project-link:hover {
+            text-decoration: underline; /* Adds underline on hover */
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #dc143c 0%, #000000 100%); /* Creates a gradient red-black background */
+            color: white;
+            text-align: center;
+        }
+
+        /* Content container in contact section*/
+        .contact-content {
+            max-width: 600px; /* Limits width for better readability */
+            margin: 0 auto; /* Centers container */
+        }
+
+        /* Contact form styling */
+        .contact-form {
+            display: grid;
+            gap: 1rem; /* Space between form elements */
+            margin-top: 2rem; /* Space above form */
+        }
+
+        /* Form group container (label + input) */
+        .form-group {
+            text-align: left;
+        }
+
+        /* Form labels */
+        .form-group label {
+            display: block; /* Makes label take full width */
+            margin-bottom: 0.5rem; /* Space below label */
+        }
+
+        /* Form inputs and textareas */
+        .form-group input,
+        .form-group textarea {
+            width: 100%; /* Takes full width of container */
+            padding: 10px;
+            border: none; /* Removes default border */
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Submit button styling */
+        .submit-btn {
+            background: #ff0000;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        /* Submit button hover effect */
+        .submit-btn:hover {
+            background: #910505; /* darkens red on hover */
+        }
+
+        /* Footer */
+
+        /* Footer styling */
+        footer {
+            background: #000000;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Mobile Responsiveness */
+
+        /* Media query: applies styles only when screen is 768px wide or smaller */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Completely hides the navigation links */
+            }
+
+            /* Smaller heading on mobile */
+            .hero h1 {
+                font-size: 2rem; 
+            }
+
+            /* Stack about content vertically on mobile */
+            .about-content {
+                grid-template-columns: 1fr; /* Single column instead of two (1 fraction) */
+                text-align: center;
+            }
+
+            /* Smaller profile image on mobile */
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+     <!------- HTML ------->
+     <!-- Header section with navigation -->
+    <header>
+        <!-- Creates top header -->
+        <nav class="container"> <!-- Navigation element with container class for centering -->
+            <div class="logo">VSD</div> <!-- Logo/brand name on left side -->
+            <ul class="nav-links"> <!-- Unordered list for navigation menu -->
+                <li><a href="#home">Home</a></li> <!-- List item with link to home section (# means it's an anchor link to ID) -->
+                <li><a href="#about">About</a></li> <!-- Link to about section -->
+                <li><a href="#projects">Projects</a></li> <!-- Link to projects section -->
+                <li><a href="#contact">Contact</a></li> <!-- Link to contact section -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero/Home section - the big banner at the top -->
+    <section id="home" class="hero"> <!-- Section with ID "home" (for navigation) and class "hero" (for styling) -->
+        <div class="container"> <!-- Container div to center content -->
+            <h1>Hi, I'm Vaishnav</h1> 
+            <p>Undergraduate Student at Northeastern University</p>
+            <a href="#projects" class="cta-button">My Projects</a> <!-- Call-to-action link styled as button -->
+        </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="about">  <!-- Section with ID "about" and class "about" -->
+        <div class="container"> <!-- Centering container -->
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content"> <!-- Content wrapper with CSS Grid layout -->
+                <div class="about-text"> <!-- Left column - text content -->
+                    <p>I'm currently an undergraduate student at Northeastern University majoring in Computer Science with a specialization in Artificial Intelligence.</p>
+                    <p>When I'm not coding, you can find me playing video games or going out with friends.</p>
+                    <p>Currently, I'm focusing on learning machine learning and the fundamentals of Python.</p>
+                </div> 
+                <div class="about-image"> <!-- Right column - image -->
+                    <div class="profile-img">PLACEHOLDER</div> <!-- Placeholder for pfp -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects"> <!-- Projects section with ID and class -->
+        <div class="container"> <!-- Centering container -->
+            <h2 class="section-title">My Projects</h2> 
+            <div class="projects-grid"> <!-- Grid container for project cards -->
+
+                <!-- First project card -->
+                <div class="project-card"> <!-- Individual project container -->
+                    <div class="project-img">PLACEHOLDER</div> <!-- Placeholder for project image -->
+                    <div class="project-content"> <!-- Text content area -->
+                        <h3 class="project-title">Project One</h3> <!-- Text content area -->
+                        <p class="project-desc">Description of your first project. What technologies did you use? What problem does it solve?</p>
+                        <div class="project-links"> <!-- Container for project links -->
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second project card (structure identical to first) -->
+                <div class="project-card">
+                    <div class="project-img">PLACEHOLDER</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Project Two</h3>
+                        <p class="project-desc">Description of your second project. Highlight the key features and your role in the development.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Third project card (structure identical to others) -->
+                <div class="project-card">
+                    <div class="project-img">PLACEHOLDER</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Project Three</h3>
+                        <p class="project-desc">Description of your third project. What challenges did you overcome? What did you learn?</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="#" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact" class="contact"> <!-- Contact section with dark background -->
+        <div class="container"> <!-- Centering container -->
+            <div class="contact-content"> <!-- Content wrapper (limits width) -->
+                <h2 class="section-title" style="color: white;">Contact Me!</h2>
+                <p>I'm always interested in new opportunities and meeting like minded people, especially if you're looking to work on something together!</p>
+                
+                <!-- Contact form -->
+                <form class="contact-form"> <!-- Form element with CSS Grid layout -->
+                    <div class="form-group"> <!-- Container for label + input pair -->
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group"> <!-- Email input group -->
+                        <label for="email">Email</label> <!-- Email label -->
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group"> <!-- Message input group -->
+                        <label for="message">Message</label> <!-- Message label -->
+                        <textarea id="message" name="message" rows="5" required></textarea> <!-- Textarea for longer text, rows="5" sets initial height -->
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button> <!-- Submit button - type="submit" makes it submit the form -->
+                </form> <!-- Closing form -->
+
+            </div> <!-- Closing contact content -->
+        </div> <!-- Closing container -->
+    </section> <!-- Closing contact section -->
+
+    <!-- Footer element - appears at bottom of page -->
+    <footer> 
+        <div class="container"> <!-- Centering container -->
+            <p>&copy; 2025 Vaishnav Shinil Das. All rights reserved.</p> 
+        </div>
+    </footer>
+ <!------- JAVASCRIPT ------->
+    <script> // Opening script tag for JavaScript code
+        
+        // Smooth scrolling for navigation links
+        // This finds all anchor links that start with # (internal page links)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            // Adds click event listener to each anchor link
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault(); // Prevents default link behavior (instant jump)
+                const target = document.querySelector(this.getAttribute('href')); // Finds the element with matching ID
+                if (target) { // If target element exists
+                    target.scrollIntoView({ // Smoothly scrolls to that element
+                        behavior: 'smooth', // Smooth animation instead of instant
+                        block: 'start' // Aligns to top of element
+                    });
+                }
+            });
+        });
+
+        // Simple form handling (you'll want to connect this to a backend later)
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevents form from actually submitting (since we have no backend)
+            alert('Thanks for your message! (This is just a demo - connect to a real backend later)'); // Shows popup message
+        });
+        
+    </script> <!-- Closing script tag after JavaScript code -->
+</body>
+</html>
